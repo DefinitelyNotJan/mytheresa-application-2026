@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Jan Lönnqvist | Art Director | Mytheresa</title>
+    <script>
+    document.addEventListener('contextmenu',function(e){e.preventDefault()});
+    document.addEventListener('keydown',function(e){
+        if(e.key==='F12')e.preventDefault();
+        if(e.ctrlKey&&e.shiftKey&&['I','i','J','j','C','c'].includes(e.key))e.preventDefault();
+        if(e.ctrlKey&&['u','U','s','S'].includes(e.key))e.preventDefault();
+        if(e.metaKey&&e.altKey&&['I','i','J','j','C','c'].includes(e.key))e.preventDefault();
+        if(e.metaKey&&['u','U','s','S'].includes(e.key))e.preventDefault();
+    });
+    document.addEventListener('dragstart',function(e){e.preventDefault()});
+    document.addEventListener('selectstart',function(e){
+        if(e.target.closest&&(e.target.closest('a')||e.target.closest('input')))return;
+        e.preventDefault();
+    });
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #0a0a0a;
+            --white: #fafafa;
+            --cream: #f5f3ef;
+            --olive: #acb153;
+            --olive-dark: #8a9040;
+            --grey: #6b6b6b;
+            --grey-light: #b0b0b0;
+        }
+
+        html {
+            scroll-behavior: auto;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--white);
+            color: var(--black);
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Cursor - Minimal dot */
+        .cursor-dot {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: var(--black);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+            transform: translate(-50%, -50%);
+            transition: transform 0.2s, background 0.3s;
+            mix-blend-mode: difference;
+        }
+
+        .cursor-dot.expand {
+            transform: translate(-50%, -50%) scale(6);
+            background: var(--olive);
+        }
+
+        .cursor-ring {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--black);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            opacity: 0.3;
+            mix-blend-mode: difference;
+        }
+
+        /* Loader - Editorial */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--black);
+            z-index: 10001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .loader-word {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 14vw;
+            font-weight: 300;
+            font-style: italic;
+            color: var(--white);
+            letter-spacing: -0.02em;
+            opacity: 0;
+            animation: loaderReveal 1.5s ease forwards;
+        }
+
+        @keyframes loaderReveal {
+            0% { opacity: 0; letter-spacing: 0.5em; }
+            100% { opacity: 1; letter-spacing: -0.02em; }
+        }
+
+        #loader.done {
+            clip-path: inset(0 0 100% 0);
+            transition: clip-path 1s cubic-bezier(0.77, 0, 0.175, 1) 0.5s;
+        }
+
+        /* Navigation - Minimal */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 32px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            mix-blend-mode: difference;
+        }
+
+        .nav-logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--white);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 48px;
+        }
+
+        .nav-links a {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--white);
+            text-decoration: none;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--white);
+            transition: width 0.4s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Cover Section */
+        .cover {
+            height: 100vh;
+            display: flex;
+            align-items: flex-end;
+            padding: 48px;
+            position: relative;
+            background: var(--cream);
+            overflow: hidden;
+        }
+
+        .cover-image {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 55%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200') center/cover;
+            clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%);
+        }
+
+        .cover-content {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+            padding-bottom: 80px;
+        }
+
+        .cover-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--olive);
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: fadeUp 1s ease 0.5s forwards;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cover-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(48px, 8vw, 100px);
+            font-weight: 300;
+            line-height: 1;
+            letter-spacing: -0.03em;
+            margin-bottom: 32px;
+        }
+
+        .cover-title span {
+            display: block;
+            overflow: hidden;
+        }
+
+        .cover-title .word {
+            display: block;
+            transform: translateY(100%);
+            animation: slideWord 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .cover-title span:nth-child(2) .word { animation-delay: 0.1s; }
+        .cover-title span:nth-child(3) .word { animation-delay: 0.2s; }
+
+        @keyframes slideWord {
+            to { transform: translateY(0); }
+        }
+
+        .cover-title em {
+            font-style: italic;
+            color: var(--olive);
+        }
+
+        .cover-subtitle {
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 1.7;
+            color: var(--grey);
+            max-width: 400px;
+            opacity: 0;
+            animation: fadeUp 1s ease 0.7s forwards;
+        }
+
+        .cover-scroll {
+            position: absolute;
+            bottom: 48px;
+            right: 48px;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--grey);
+            writing-mode: vertical-rl;
+            opacity: 0;
+            animation: fadeUp 1s ease 1s forwards;
+        }
+
+        /* Editorial Split */
+        .editorial-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 100vh;
+        }
+
+        .editorial-image {
+            background: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1000') center/cover;
+            position: relative;
+        }
+
+        .editorial-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, transparent 70%, var(--cream) 100%);
+        }
+
+        .editorial-text {
+            background: var(--cream);
+            padding: 120px 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .editorial-eyebrow {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--olive);
+            margin-bottom: 32px;
+        }
+
+        .editorial-headline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(32px, 4vw, 56px);
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 40px;
+            letter-spacing: -0.02em;
+        }
+
+        .editorial-body {
+            font-size: 15px;
+            line-height: 1.9;
+            color: var(--grey);
+            max-width: 480px;
+        }
+
+        .editorial-body p {
+            margin-bottom: 24px;
+        }
+
+        /* Brand Fluency */
+        .fluency-section {
+            padding: 160px 48px;
+            background: var(--black);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .fluency-content {
+            max-width: 500px;
+        }
+
+        .fluency-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--olive);
+            margin-bottom: 24px;
+        }
+
+        .fluency-headline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 400;
+            color: var(--white);
+            line-height: 1.2;
+            margin-bottom: 32px;
+            letter-spacing: -0.02em;
+        }
+
+        .fluency-body {
+            font-size: 15px;
+            line-height: 1.9;
+            color: var(--grey-light);
+        }
+
+        .fluency-brands {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .brand-row {
+            display: flex;
+            gap: 48px;
+            justify-content: flex-end;
+        }
+
+        .luxury-brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(24px, 3vw, 36px);
+            font-weight: 300;
+            font-style: italic;
+            color: var(--grey);
+            transition: color 0.4s ease;
+            cursor: default;
+        }
+
+        .luxury-brand:hover {
+            color: var(--white);
+        }
+
+        /* Feature Section */
+        .feature-section {
+            padding: 160px 48px;
+            background: var(--white);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 120px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .feature-sidebar {
+            position: sticky;
+            top: 160px;
+            height: fit-content;
+        }
+
+        .feature-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--olive);
+            margin-bottom: 24px;
+        }
+
+        .feature-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            font-weight: 400;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+
+        .feature-content {
+            columns: 2;
+            column-gap: 48px;
+        }
+
+        .feature-item {
+            break-inside: avoid;
+            margin-bottom: 48px;
+        }
+
+        .feature-year {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            color: var(--olive);
+            margin-bottom: 12px;
+        }
+
+        .feature-role {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px;
+            font-weight: 400;
+            margin-bottom: 8px;
+        }
+
+        .feature-company {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--grey);
+            margin-bottom: 16px;
+        }
+
+        .feature-desc {
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--grey);
+        }
+
+        /* Full Image Break */
+        .image-break {
+            height: 80vh;
+            background: url('https://images.unsplash.com/photo-1445205170230-053b83016050?w=1600') center/cover fixed;
+            position: relative;
+        }
+
+        .image-break::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.3);
+        }
+
+        .image-break-text {
+            position: absolute;
+            bottom: 80px;
+            left: 48px;
+            max-width: 600px;
+        }
+
+        .image-break-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(28px, 4vw, 48px);
+            font-weight: 300;
+            font-style: italic;
+            color: var(--white);
+            line-height: 1.3;
+        }
+
+        /* Skills as Editorial List */
+        .skills-editorial {
+            padding: 160px 48px;
+            background: var(--cream);
+        }
+
+        .skills-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .skills-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(36px, 5vw, 64px);
+            font-weight: 300;
+            letter-spacing: -0.02em;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px 48px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .skill-item {
+            font-size: 15px;
+            font-weight: 400;
+            color: var(--grey);
+            padding: 12px 0;
+            border-bottom: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .skill-item:hover {
+            color: var(--black);
+            border-bottom-color: var(--olive);
+        }
+
+        .skill-item span {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 18px;
+        }
+
+        /* Contact - Masthead Style */
+        .masthead {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--black);
+            text-align: center;
+            padding: 80px 48px;
+        }
+
+        .masthead-content {
+            max-width: 700px;
+        }
+
+        .masthead-portrait {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 48px;
+            filter: grayscale(100%);
+            transition: filter 0.6s ease;
+        }
+
+        .masthead-portrait:hover {
+            filter: grayscale(0%);
+        }
+
+        .masthead-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(48px, 8vw, 96px);
+            font-weight: 300;
+            color: var(--white);
+            letter-spacing: -0.03em;
+            margin-bottom: 16px;
+        }
+
+        .masthead-role {
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--olive);
+            margin-bottom: 48px;
+        }
+
+        .masthead-links {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+
+        .masthead-links a {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 400;
+            font-style: italic;
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .masthead-links a:hover {
+            color: var(--olive);
+        }
+
+        .masthead-button {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--black);
+            background: var(--olive);
+            padding: 20px 48px;
+            text-decoration: none;
+            transition: all 0.4s ease;
+        }
+
+        .masthead-button:hover {
+            background: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            padding: 24px 48px;
+            background: var(--black);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        footer p {
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            color: var(--grey);
+        }
+
+        footer .mytheresa {
+            font-weight: 600;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--white);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .editorial-split { grid-template-columns: 1fr; }
+            .editorial-image { height: 60vh; }
+            .feature-grid { grid-template-columns: 1fr; gap: 48px; }
+            .feature-content { columns: 1; }
+            .feature-sidebar { position: static; }
+            .fluency-section { grid-template-columns: 1fr; gap: 48px; }
+            .brand-row { justify-content: flex-start; }
+        }
+
+        @media (max-width: 768px) {
+            body { cursor: auto; }
+            .cursor-dot, .cursor-ring { display: none; }
+
+            nav { padding: 20px 24px; }
+            .nav-links { display: none; }
+
+            .cover { padding: 24px; }
+            .cover-image { width: 100%; clip-path: none; opacity: 0.3; }
+            .cover-content { padding-bottom: 40px; }
+
+            .editorial-text { padding: 60px 24px; }
+
+            .fluency-section { padding: 80px 24px; }
+            .brand-row { flex-wrap: wrap; gap: 24px; }
+
+            .feature-section { padding: 80px 24px; }
+            .skills-editorial { padding: 80px 24px; }
+
+            .masthead { padding: 60px 24px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loader -->
+    <div id="loader">
+        <div class="loader-word">Mytheresa</div>
+    </div>
+
+    <!-- Cursor -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-logo">Mytheresa</div>
+        <div class="nav-links">
+            <a href="#vision">Vision</a>
+            <a href="#fluency">Brands</a>
+            <a href="#experience">Experience</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Cover -->
+    <section class="cover">
+        <div class="cover-image"></div>
+        <div class="cover-content">
+            <div class="cover-label">Application for Art Director</div>
+            <h1 class="cover-title">
+                <span><span class="word">Where</span></span>
+                <span><span class="word"><em>Luxury</em></span></span>
+                <span><span class="word">Meets Vision</span></span>
+            </h1>
+            <p class="cover-subtitle">
+                12 years shaping visual narratives for the world's most discerning brands.
+                From editorial concept to final frame.
+            </p>
+        </div>
+        <div class="cover-scroll">Scroll to Explore</div>
+    </section>
+
+    <!-- Editorial Split -->
+    <section class="editorial-split" id="vision">
+        <div class="editorial-image"></div>
+        <div class="editorial-text">
+            <div class="editorial-eyebrow">The Vision</div>
+            <h2 class="editorial-headline">Fashion is personal. Art direction should feel the same.</h2>
+            <div class="editorial-body">
+                <p>
+                    I believe in visuals that don't just represent a brand—they embody it.
+                    Every photoshoot, every moodboard, every frame should whisper luxury
+                    while speaking directly to individual desire.
+                </p>
+                <p>
+                    From concept creation through post-production, I craft visual worlds
+                    that feel elevated yet human. Contemporary yet timeless.
+                    This is what Mytheresa's aesthetic demands.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Fluency -->
+    <section class="fluency-section" id="fluency">
+        <div class="fluency-content">
+            <div class="fluency-label">Brand Fluency</div>
+            <h2 class="fluency-headline">I understand the language of luxury.</h2>
+            <p class="fluency-body">
+                From the understated precision of The Row to the bold architecture of Rick Owens.
+                The heritage codes of Bottega Veneta and the cultural currency of Telfar.
+                I know what resonates with the modern luxury consumer.
+            </p>
+        </div>
+        <div class="fluency-brands">
+            <div class="brand-row">
+                <span class="luxury-brand">Valentino</span>
+                <span class="luxury-brand">Loewe</span>
+                <span class="luxury-brand">Bottega Veneta</span>
+            </div>
+            <div class="brand-row">
+                <span class="luxury-brand">The Row</span>
+                <span class="luxury-brand">Rick Owens</span>
+                <span class="luxury-brand">Maison Margiela</span>
+            </div>
+            <div class="brand-row">
+                <span class="luxury-brand">Telfar</span>
+                <span class="luxury-brand">Gucci</span>
+                <span class="luxury-brand">Saint Laurent</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Break -->
+    <div class="image-break">
+        <div class="image-break-text">
+            <p class="image-break-quote">
+                "The finest edit in luxury is also the most personal.
+                Every visual decision should feel inevitable."
+            </p>
+        </div>
+    </div>
+
+    <!-- Experience -->
+    <section class="feature-section" id="experience">
+        <div class="feature-grid">
+            <div class="feature-sidebar">
+                <div class="feature-label">Experience</div>
+                <h2 class="feature-title">12 Years of Visual Craft</h2>
+            </div>
+            <div class="feature-content">
+                <div class="feature-item">
+                    <div class="feature-year">2024 — Present</div>
+                    <div class="feature-role">Senior Graphic Designer</div>
+                    <div class="feature-company">GLS Group — 40+ Countries</div>
+                    <div class="feature-desc">
+                        EMEA-wide brand development. Logo design, campaign systems, video production.
+                        Leading visual identity across European markets.
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-year">2024</div>
+                    <div class="feature-role">Senior Graphic Designer</div>
+                    <div class="feature-company">DHL — Agency, 12+ Markets</div>
+                    <div class="feature-desc">
+                        Multi-market campaign delivery. Self-led localization and production
+                        across European territories.
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-year">2022 — 2023</div>
+                    <div class="feature-role">Graphic Designer</div>
+                    <div class="feature-company">Rituals Cosmetics — Amsterdam</div>
+                    <div class="feature-desc">
+                        Campaign design, luxury packaging, in-store visual systems.
+                        Hammam campaign: highest sales in product history.
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-year">2021 — 2022</div>
+                    <div class="feature-role">Senior Graphic Designer</div>
+                    <div class="feature-company">HelloFresh — BENELUX & France</div>
+                    <div class="feature-desc">
+                        Led team of three. Print campaign production across markets.
+                        High-volume, deadline-driven creative delivery.
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-year">2019 — 2020</div>
+                    <div class="feature-role">Art Director</div>
+                    <div class="feature-company">IKEA Finland & Filling Pieces</div>
+                    <div class="feature-desc">
+                        Photography direction for IKEA sustainability campaign.
+                        Lookbook design for premium fashion brand.
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-year">2013 — 2018</div>
+                    <div class="feature-role">Graphic Designer</div>
+                    <div class="feature-company">Helsinki Agencies</div>
+                    <div class="feature-desc">
+                        Brand identities, corporate communications, print production.
+                        Prepress, offset printing, colour management foundations.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="skills-editorial">
+        <div class="skills-header">
+            <h2 class="skills-title">The Toolkit</h2>
+        </div>
+        <div class="skills-list">
+            <div class="skill-item"><span>Adobe</span> Photoshop</div>
+            <div class="skill-item"><span>Adobe</span> Illustrator</div>
+            <div class="skill-item"><span>Adobe</span> InDesign</div>
+            <div class="skill-item"><span>Adobe</span> After Effects</div>
+            <div class="skill-item"><span>Adobe</span> Premiere Pro</div>
+            <div class="skill-item"><span>Adobe</span> Firefly</div>
+            <div class="skill-item"><span>Figma</span> Design</div>
+            <div class="skill-item"><span>AI</span> Prompt Engineering</div>
+            <div class="skill-item"><span>Art</span> Direction</div>
+            <div class="skill-item"><span>Photo</span> Shoot Production</div>
+            <div class="skill-item"><span>Mood</span> Board Development</div>
+            <div class="skill-item"><span>Brand</span> Systems</div>
+        </div>
+    </section>
+
+    <!-- Masthead / Contact -->
+    <section class="masthead" id="contact">
+        <div class="masthead-content">
+            <img class="masthead-portrait" src="https://definitelynotjan.github.io/Portfolio/img/Jan-copy.jpg" alt="Jan Lönnqvist">
+            <h2 class="masthead-name">Jan Lönnqvist</h2>
+            <div class="masthead-role">Art Director</div>
+            <div class="masthead-links">
+                <a href="mailto:jan.lonnqvist@windowslive.com">jan.lonnqvist@windowslive.com</a>
+                <a href="tel:+31619584748">+31 619 584 748</a>
+            </div>
+            <a href="mailto:jan.lonnqvist@windowslive.com" class="masthead-button">Let's Create Together</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Application for Art Director</p>
+        <p class="mytheresa">Mytheresa</p>
+    </footer>
+
+    <script>
+        // Loader
+        const loader = document.getElementById('loader');
+        setTimeout(() => loader.classList.add('done'), 2000);
+
+        // Cursor
+        const cursorDot = document.getElementById('cursorDot');
+        const cursorRing = document.getElementById('cursorRing');
+        let mouseX = 0, mouseY = 0;
+        let dotX = 0, dotY = 0;
+        let ringX = 0, ringY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animateCursor() {
+            dotX += (mouseX - dotX) * 0.2;
+            dotY += (mouseY - dotY) * 0.2;
+            ringX += (mouseX - ringX) * 0.1;
+            ringY += (mouseY - ringY) * 0.1;
+
+            cursorDot.style.left = dotX + 'px';
+            cursorDot.style.top = dotY + 'px';
+            cursorRing.style.left = ringX + 'px';
+            cursorRing.style.top = ringY + 'px';
+
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // Hover expand
+        const hoverTargets = document.querySelectorAll('a, button, .gallery-item, .skill-item, .masthead-portrait');
+        hoverTargets.forEach(el => {
+            el.addEventListener('mouseenter', () => cursorDot.classList.add('expand'));
+            el.addEventListener('mouseleave', () => cursorDot.classList.remove('expand'));
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Reveal on scroll
+        const revealElements = document.querySelectorAll('.editorial-text, .feature-item, .skill-item');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
